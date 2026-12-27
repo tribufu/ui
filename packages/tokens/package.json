@@ -1,0 +1,42 @@
+{
+    "name": "@tribufu/tokens",
+    "version": "0.2.0",
+    "description": "Design tokens and themes, built into CSS, SCSS, JSON and JavaScript",
+    "author": "Tribufu <contact@tribufu.com>",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/tribufu/ui.git",
+        "directory": "packages/tokens"
+    },
+    "type": "module",
+    "publishConfig": {
+        "access": "public"
+    },
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./tokens.css": "./dist/css/tokens.css",
+        "./themes/*.css": "./dist/css/themes/*.css",
+        "./themes/*.json": "./dist/json/*.json",
+        "./scss": "./dist/scss/_tokens.scss",
+        "./schema": "./theme.schema.json"
+    },
+    "files": [
+        "dist",
+        "scripts",
+        "themes",
+        "theme.schema.json"
+    ],
+    "scripts": {
+        "build": "node scripts/build.mjs",
+        "prepack": "node scripts/build.mjs"
+    },
+    "bin": {
+        "tribufu-tokens": "./scripts/build.mjs"
+    }
+}

@@ -1,0 +1,16 @@
+// Copyright (c) Tribufu
+// SPDX-License-Identifier: MIT
+
+// The Bootstrap layer over the tokens. Load the tokens first (`@tribufu/tokens/tokens.css`), then this file.
+
+@import "bootstrap/scss/functions";
+@import "./variables";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/bootstrap";
+
+@import "./theme";
+@import "./components";

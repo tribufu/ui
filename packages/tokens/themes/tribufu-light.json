@@ -1,0 +1,142 @@
+{
+    "$schema": "../theme.schema.json",
+    "id": "tribufu-light",
+    "name": "Tribufu Light",
+    "description": "The light mode of every Tribufu app.",
+    "family": "tribufu",
+    "color_scheme": "light",
+    "kind": "product",
+    "colors": {
+        "primary": "#3f51b5",
+        "on_primary": "#ffffff",
+        "primary_container": "#dee0ff",
+        "on_primary_container": "#00105c",
+        "inverse_primary": "#bac3ff",
+        "secondary": "#565c84",
+        "on_secondary": "#ffffff",
+        "secondary_container": "#dee0ff",
+        "on_secondary_container": "#12183d",
+        "tertiary": "#00658d",
+        "on_tertiary": "#ffffff",
+        "tertiary_container": "#c6e7ff",
+        "on_tertiary_container": "#001e2d",
+        "error": "#bb1614",
+        "on_error": "#ffffff",
+        "error_container": "#ffdad5",
+        "on_error_container": "#410001",
+        "success": "#006e1c",
+        "on_success": "#ffffff",
+        "success_container": "#94f990",
+        "on_success_container": "#002204",
+        "warning": "#785900",
+        "on_warning": "#ffffff",
+        "warning_container": "#ffdf9e",
+        "on_warning_container": "#261a00",
+        "surface": "#e6e8ec",
+        "surface_dim": "#dfe2e6",
+        "surface_bright": "#f7f8fa",
+        "surface_container_lowest": "#ebedf0",
+        "surface_container_low": "#eff0f3",
+        "surface_container": "#f3f4f7",
+        "surface_container_high": "#f7f8fa",
+        "surface_container_highest": "#ffffff",
+        "on_surface": "#121418",
+        "on_surface_variant": "#444850",
+        "outline": "#7f8592",
+        "outline_variant": "#cdd1d8",
+        "inverse_surface": "#1c1e23",
+        "inverse_on_surface": "#eff0f3",
+        "scrim": "#000000",
+        "shadow": "#000000"
+    },
+    "typeface": {
+        "brand": "Roboto, system-ui, sans-serif",
+        "plain": "Roboto, system-ui, sans-serif",
+        "code": "\"Fira Code\", ui-monospace, monospace",
+        "display": "\"Bebas Neue\", Impact, sans-serif",
+        "weight_regular": 400,
+        "weight_medium": 500,
+        "weight_bold": 700
+    },
+    "typescale": {
+        "display_large": { "size": "57px", "line_height": "64px", "weight": 400, "tracking": "-0.25px" },
+        "display_medium": { "size": "45px", "line_height": "52px", "weight": 400, "tracking": "0px" },
+        "display_small": { "size": "36px", "line_height": "44px", "weight": 400, "tracking": "0px" },
+        "headline_large": { "size": "32px", "line_height": "40px", "weight": 400, "tracking": "0px" },
+        "headline_medium": { "size": "28px", "line_height": "36px", "weight": 400, "tracking": "0px" },
+        "headline_small": { "size": "24px", "line_height": "32px", "weight": 600, "tracking": "-0.35px" },
+        "title_large": { "size": "20px", "line_height": "28px", "weight": 500, "tracking": "0px" },
+        "title_medium": { "size": "16px", "line_height": "24px", "weight": 500, "tracking": "0.15px" },
+        "title_small": { "size": "14px", "line_height": "20px", "weight": 500, "tracking": "0.1px" },
+        "body_large": { "size": "16px", "line_height": "24px", "weight": 400, "tracking": "0px" },
+        "body_medium": { "size": "14px", "line_height": "20px", "weight": 400, "tracking": "0px" },
+        "body_small": { "size": "12px", "line_height": "16px", "weight": 400, "tracking": "0px" },
+        "label_large": { "size": "14px", "line_height": "20px", "weight": 500, "tracking": "0.1px" },
+        "label_medium": { "size": "12px", "line_height": "16px", "weight": 500, "tracking": "0.5px" },
+        "label_small": { "size": "11px", "line_height": "16px", "weight": 500, "tracking": "0.5px" }
+    },
+    "shape": {
+        "corner_none": "0px",
+        "corner_extra_small": "4px",
+        "corner_small": "6px",
+        "corner_medium": "8px",
+        "corner_large": "16px",
+        "corner_extra_large": "28px",
+        "corner_full": "9999px"
+    },
+    "space": {
+        "space_1": "4px",
+        "space_2": "8px",
+        "space_3": "16px",
+        "space_4": "24px",
+        "space_5": "48px"
+    },
+    "size": {
+        "app_bar": "56px",
+        "tool_bar": "44px",
+        "footer": "56px",
+        "status_bar": "24px",
+        "title_bar": "32px",
+        "side_bar": "260px",
+        "side_bar_collapsed": "56px",
+        "mobile_tabs": "64px",
+        "control": "36px"
+    },
+    "border": {
+        "width": "1px"
+    },
+    "surface": {
+        "opacity": 1,
+        "blur": "0px"
+    },
+    "overlay": {
+        "opacity": 1,
+        "blur": "0px",
+        "saturate": 1
+    },
+    "scrim": {
+        "opacity": 0.25
+    },
+    "elevation": {
+        "level_4": "0 4px 12px rgba(0, 0, 0, 0.12)",
+        "level_5": "0 8px 24px rgba(0, 0, 0, 0.20)"
+    },
+    "state": {
+        "hover": 0.08,
+        "focus": 0.1,
+        "pressed": 0.1,
+        "dragged": 0.16,
+        "disabled_content": 0.38,
+        "disabled_container": 0.12
+    },
+    "motion": {
+        "easing_standard": "cubic-bezier(0.2, 0, 0, 1)",
+        "easing_standard_decelerate": "cubic-bezier(0, 0, 0, 1)",
+        "easing_standard_accelerate": "cubic-bezier(0.3, 0, 1, 1)",
+        "easing_emphasized_decelerate": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+        "easing_emphasized_accelerate": "cubic-bezier(0.3, 0, 0.8, 0.15)",
+        "duration_short": "150ms",
+        "duration_medium": "300ms",
+        "duration_long": "500ms"
+    }
+}

@@ -1,0 +1,89 @@
+// Copyright (c) Tribufu
+// SPDX-License-Identifier: MIT
+
+// Bootstrap is compiled once with the values of Tribufu Light. They only seed what Bootstrap computes while compiling
+// (a few colors of controls); `_theme.scss` points every runtime variable at the tokens, so the theme on the page wins.
+
+$prefix: "tbf-";
+$color-mode-type: data;
+
+$font-family-sans-serif: var(--tbf-sys-typeface-plain);
+$font-family-monospace: var(--tbf-sys-typeface-code);
+
+$primary: #3f51b5;
+$secondary: #444850;
+$success: #006e1c;
+$info: #00658d;
+$warning: #785900;
+$danger: #bb1614;
+$light: #f7f8fa;
+$dark: #121418;
+
+$min-contrast-ratio: 3;
+
+$link-decoration: none;
+$link-hover-decoration: none;
+
+$body-bg: #e6e8ec;
+$body-secondary-bg: #eff0f3;
+$body-tertiary-bg: #f7f8fa;
+$body-color: #121418;
+$body-bg-dark: #121418;
+$body-secondary-bg-dark: #16181c;
+$body-tertiary-bg-dark: #1c1e23;
+$body-color-dark: #e6e8ec;
+
+$border-width: 1px;
+$border-color: #d7dae0;
+$border-color-translucent: $border-color;
+$border-color-dark: #2e3138;
+$border-color-translucent-dark: $border-color-dark;
+
+$input-focus-border-color: #9fa8da;
+
+$card-bg: var(--#{$prefix}secondary-bg);
+$card-cap-bg: transparent;
+$card-border-radius: var(--#{$prefix}border-radius-lg);
+$modal-content-bg: var(--#{$prefix}secondary-bg);
+$modal-fade-transform: scale(0.96);
+$modal-transition: transform var(--#{$prefix}sys-motion-duration-medium) var(--#{$prefix}sys-motion-easing-standard);
+$offcanvas-bg-color: var(--#{$prefix}secondary-bg);
+$list-group-bg: transparent;
+$accordion-bg: var(--#{$prefix}secondary-bg);
+$nav-tabs-link-active-bg: var(--#{$prefix}secondary-bg);
+$table-bg: transparent;
+$table-border-color: var(--#{$prefix}divider-color);
+$table-hover-bg: var(--#{$prefix}state-hover-bg);
+$dropdown-bg: var(--#{$prefix}tertiary-bg);
+$popover-bg: var(--#{$prefix}tertiary-bg);
+$toast-background-color: var(--#{$prefix}tertiary-bg);
+
+$hr-color: var(--#{$prefix}divider-color);
+$hr-opacity: 1;
+$hr-border-width: var(--#{$prefix}border-width);
+
+$nav-link-color: var(--#{$prefix}secondary-color);
+$nav-link-hover-color: var(--#{$prefix}body-color);
+// The active destination takes the secondary container of Material 3, which stands out from the bars in both modes.
+$nav-pills-link-active-color: var(--#{$prefix}sys-color-on-secondary-container);
+$nav-pills-link-active-bg: var(--#{$prefix}sys-color-secondary-container);
+
+$btn-font-weight: 500;
+$input-border-color: var(--#{$prefix}field-border-color);
+$form-check-input-border: var(--#{$prefix}border-width) solid var(--#{$prefix}control-border-color);
+$badge-font-size: 0.8125em;
+$badge-font-weight: 500;
+$badge-border-radius: var(--#{$prefix}border-radius-sm);
+
+$progress-bg: var(--#{$prefix}body-bg);
+$form-range-track-bg: color-mix(
+    in srgb, var(--#{$prefix}border-color), var(--#{$prefix}control-border-color) 30%
+);
+
+$container-max-widths: (
+    sm: 768px,
+    md: 980px,
+    lg: 1200px,
+    xl: 1350px,
+    xxl: 1350px,
+);

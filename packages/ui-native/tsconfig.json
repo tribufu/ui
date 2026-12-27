@@ -1,0 +1,26 @@
+{
+    "include": [
+        "src/**/*"
+    ],
+    "compilerOptions": {
+        "lib": [
+            "ES2022"
+        ],
+        "target": "ES2022",
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "customConditions": [
+            "react-native"
+        ],
+        "types": [
+            "react-native"
+        ],
+        "jsx": "react-jsx",
+        "esModuleInterop": true,
+        "verbatimModuleSyntax": true,
+        "noEmit": true,
+        "resolveJsonModule": true,
+        "skipLibCheck": true,
+        "strict": true
+    }
+}

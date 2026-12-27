@@ -1,0 +1,267 @@
+// Copyright (c) Tribufu
+// SPDX-License-Identifier: MIT
+
+// The bridge from the tokens to Bootstrap. Bootstrap reads its own variables (`--tbf-body-bg`, `--tbf-primary`) at
+// runtime; here each one points at a role of the theme (`--tbf-sys-color-surface`), so changing `data-tbf-theme`
+// changes every component. Selectors match the ones of Bootstrap and come after them, so they win.
+
+@function sys($name) {
+    @return var(--#{$prefix}sys-#{$name});
+}
+
+@function role($name) {
+    @return var(--#{$prefix}sys-color-#{$name});
+}
+
+@function role-rgb($name) {
+    @return var(--#{$prefix}sys-color-#{$name}-rgb);
+}
+
+// Bootstrap name: (role, on role, container, on container).
+$tbf-theme-roles: (
+    "primary": ("primary", "on-primary", "primary-container", "on-primary-container"),
+    "success": ("success", "on-success", "success-container", "on-success-container"),
+    "info": ("tertiary", "on-tertiary", "tertiary-container", "on-tertiary-container"),
+    "warning": ("warning", "on-warning", "warning-container", "on-warning-container"),
+    "danger": ("error", "on-error", "error-container", "on-error-container"),
+);
+
+// The root font size follows the body text of the theme, so everything sized in rem condenses with it.
+
+html {
+    font-size: sys(typescale-body-large-size);
+}
+
+:root,
+[data-bs-theme],
+[data-tbf-theme] {
+    --#{$prefix}font-sans-serif: #{sys(typeface-plain)};
+    --#{$prefix}font-monospace: #{sys(typeface-code)};
+    --#{$prefix}body-font-family: #{sys(typeface-plain)};
+    --#{$prefix}body-font-size: 1rem;
+
+    --#{$prefix}body-color: #{role(on-surface)};
+    --#{$prefix}body-color-rgb: #{role-rgb(on-surface)};
+    --#{$prefix}body-bg: #{role(surface)};
+    --#{$prefix}body-bg-rgb: #{role-rgb(surface)};
+    --#{$prefix}emphasis-color: #{role(on-surface)};
+    --#{$prefix}emphasis-color-rgb: #{role-rgb(on-surface)};
+    --#{$prefix}secondary-color: #{role(on-surface-variant)};
+    --#{$prefix}secondary-color-rgb: #{role-rgb(on-surface-variant)};
+    --#{$prefix}secondary-bg: #{role(surface-container-low)};
+    --#{$prefix}secondary-bg-rgb: #{role-rgb(surface-container-low)};
+    --#{$prefix}tertiary-color: rgba(#{role-rgb(on-surface)}, 0.5);
+    --#{$prefix}tertiary-color-rgb: #{role-rgb(on-surface)};
+    --#{$prefix}tertiary-bg: #{role(surface-container-high)};
+    --#{$prefix}tertiary-bg-rgb: #{role-rgb(surface-container-high)};
+    --#{$prefix}heading-color: inherit;
+
+    --#{$prefix}link-color: #{role(primary)};
+    --#{$prefix}link-color-rgb: #{role-rgb(primary)};
+    --#{$prefix}link-hover-color: color-mix(in srgb, #{role(primary)} 80%, #{role(on-surface)});
+    --#{$prefix}link-hover-color-rgb: #{role-rgb(primary)};
+    --#{$prefix}code-color: #{role(tertiary)};
+    --#{$prefix}highlight-color: #{role(on-warning-container)};
+    --#{$prefix}highlight-bg: #{role(warning-container)};
+
+    --#{$prefix}border-width: #{sys(border-width)};
+    --#{$prefix}border-color: #{role(outline-variant)};
+    --#{$prefix}border-color-translucent: #{role(outline-variant)};
+    --#{$prefix}divider-color: color-mix(in srgb, #{role(outline-variant)} 65%, transparent);
+    --#{$prefix}control-border-color: #{role(outline)};
+    --#{$prefix}field-border-color: var(--#{$prefix}border-color);
+    --#{$prefix}border-radius: #{sys(corner-small)};
+    --#{$prefix}border-radius-sm: #{sys(corner-extra-small)};
+    --#{$prefix}border-radius-lg: #{sys(corner-medium)};
+    --#{$prefix}border-radius-xl: #{sys(corner-large)};
+    --#{$prefix}border-radius-xxl: #{sys(corner-extra-large)};
+    --#{$prefix}border-radius-pill: #{sys(corner-full)};
+    --#{$prefix}box-shadow-lg: #{sys(elevation-level-5)};
+
+    --#{$prefix}focus-ring-color: rgba(#{role-rgb(primary)}, 0.5);
+    --#{$prefix}state-color: color-mix(in srgb, #{role(on-surface)}, #{role(primary)} 55%);
+    --#{$prefix}state-hover-bg: color-mix(
+        in srgb, transparent, var(--#{$prefix}state-color) calc(#{sys(state-hover)} * 100%)
+    );
+    --#{$prefix}state-pressed-bg: color-mix(
+        in srgb, transparent, var(--#{$prefix}state-color) calc(#{sys(state-pressed)} * 100%)
+    );
+    --#{$prefix}form-valid-color: #{role(success)};
+    --#{$prefix}form-valid-border-color: #{role(success)};
+    --#{$prefix}form-invalid-color: #{role(error)};
+    --#{$prefix}form-invalid-border-color: #{role(error)};
+
+    @each $name, $roles in $tbf-theme-roles {
+        $color: nth($roles, 1);
+        $container: nth($roles, 3);
+        $on-container: nth($roles, 4);
+        --#{$prefix}#{$name}: #{role($color)};
+        --#{$prefix}#{$name}-rgb: #{role-rgb($color)};
+        --#{$prefix}#{$name}-text-emphasis: #{role($on-container)};
+        --#{$prefix}#{$name}-bg-subtle: #{role($container)};
+        --#{$prefix}#{$name}-border-subtle: color-mix(in srgb, #{role($color)} 40%, #{role($container)});
+    }
+
+    // Secondary stays a gray, as it is in Bootstrap: muted text, quiet badges.
+    --#{$prefix}secondary: #{role(on-surface-variant)};
+    --#{$prefix}secondary-rgb: #{role-rgb(on-surface-variant)};
+    --#{$prefix}secondary-text-emphasis: #{role(on-surface)};
+    --#{$prefix}secondary-bg-subtle: #{role(surface-container-highest)};
+    --#{$prefix}secondary-border-subtle: #{role(outline-variant)};
+}
+
+@media (prefers-contrast: more) {
+    :root,
+    [data-bs-theme],
+    [data-tbf-theme] {
+        --#{$prefix}field-border-color: var(--#{$prefix}control-border-color);
+    }
+}
+
+@each $name, $roles in $tbf-theme-roles {
+    $color: nth($roles, 1);
+    $on-color: nth($roles, 2);
+    $on-container: nth($roles, 4);
+
+    .btn-#{$name} {
+        --#{$prefix}btn-color: #{role($on-color)};
+        --#{$prefix}btn-bg: #{role($color)};
+        --#{$prefix}btn-border-color: #{role($color)};
+        --#{$prefix}btn-hover-color: #{role($on-color)};
+        --#{$prefix}btn-hover-bg: color-mix(in srgb, #{role($color)}, #{role($on-color)} calc(#{sys(state-hover)} * 100%));
+        --#{$prefix}btn-hover-border-color: var(--#{$prefix}btn-hover-bg);
+        --#{$prefix}btn-focus-shadow-rgb: #{role-rgb($color)};
+        --#{$prefix}btn-active-color: #{role($on-color)};
+        --#{$prefix}btn-active-bg: color-mix(in srgb, #{role($color)}, #{role($on-color)} calc(#{sys(state-pressed)} * 100%));
+        --#{$prefix}btn-active-border-color: var(--#{$prefix}btn-active-bg);
+        --#{$prefix}btn-disabled-color: #{role($on-color)};
+        --#{$prefix}btn-disabled-bg: #{role($color)};
+        --#{$prefix}btn-disabled-border-color: #{role($color)};
+    }
+
+    .btn-outline-#{$name} {
+        --#{$prefix}btn-color: #{role($color)};
+        --#{$prefix}btn-border-color: #{role($color)};
+        --#{$prefix}btn-hover-color: #{role($on-color)};
+        --#{$prefix}btn-hover-bg: #{role($color)};
+        --#{$prefix}btn-hover-border-color: #{role($color)};
+        --#{$prefix}btn-focus-shadow-rgb: #{role-rgb($color)};
+        --#{$prefix}btn-active-color: #{role($on-color)};
+        --#{$prefix}btn-active-bg: #{role($color)};
+        --#{$prefix}btn-active-border-color: #{role($color)};
+        --#{$prefix}btn-disabled-color: #{role($color)};
+        --#{$prefix}btn-disabled-border-color: #{role($color)};
+    }
+
+    .text-bg-#{$name} {
+        color: #{role($on-color)} !important;
+        background-color: rgba(#{role-rgb($color)}, var(--#{$prefix}bg-opacity, 1)) !important;
+    }
+
+    .badge.bg-#{$name} {
+        color: #{role($on-container)};
+        background-color: color-mix(in srgb, #{role($color)} 12%, #{role(surface-container-low)}) !important;
+    }
+}
+
+.btn-link {
+    --#{$prefix}btn-color: #{role(primary)};
+    --#{$prefix}btn-hover-color: var(--#{$prefix}link-hover-color);
+    --#{$prefix}btn-active-color: var(--#{$prefix}link-hover-color);
+}
+
+// Controls that Bootstrap colors while compiling.
+
+.form-check-input:checked,
+.form-check-input[type="checkbox"]:indeterminate {
+    background-color: #{role(primary)};
+    border-color: #{role(primary)};
+}
+
+.form-check-input[type="radio"]:checked {
+    background-image: radial-gradient(circle closest-side, role(on-primary) 52%, transparent 60%);
+}
+
+.form-switch .form-check-input:checked {
+    background-image: radial-gradient(circle closest-side, role(on-primary) 70%, transparent 82%);
+    background-size: 1em 1em;
+}
+
+.form-control:not(.is-valid, .is-invalid):focus,
+.form-select:not(.is-valid, .is-invalid):focus,
+.form-check-input:focus {
+    border-color: #{role(primary)};
+}
+
+.btn:focus-visible,
+.btn-close:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.form-check-input:focus-visible,
+.form-range:focus-visible,
+.nav-link:focus-visible,
+.dropdown-item:focus-visible,
+.list-group-item-action:focus-visible {
+    outline: 2px solid role(primary);
+    outline-offset: 2px;
+}
+
+:is(.dropdown-item, .list-group-item-action):focus-visible {
+    outline-offset: -2px;
+}
+
+.form-range::-webkit-slider-thumb {
+    background-color: #{role(primary)};
+}
+
+.form-range::-moz-range-thumb {
+    background-color: #{role(primary)};
+}
+
+.dropdown-menu {
+    --#{$prefix}dropdown-link-hover-bg: var(--#{$prefix}state-hover-bg);
+    --#{$prefix}dropdown-link-active-color: #{role(on-surface)};
+    --#{$prefix}dropdown-link-active-bg: var(--#{$prefix}state-pressed-bg);
+}
+
+.list-group {
+    --#{$prefix}list-group-hover-bg: var(--#{$prefix}state-hover-bg);
+    --#{$prefix}list-group-action-active-bg: var(--#{$prefix}state-pressed-bg);
+    --#{$prefix}list-group-active-color: #{role(on-surface)};
+    --#{$prefix}list-group-active-bg: var(--#{$prefix}state-pressed-bg);
+    --#{$prefix}list-group-active-border-color: #{role(outline-variant)};
+}
+
+.pagination {
+    --#{$prefix}pagination-active-color: #{role(on-primary)};
+    --#{$prefix}pagination-active-bg: #{role(primary)};
+    --#{$prefix}pagination-active-border-color: #{role(primary)};
+}
+
+.progress,
+.progress-stacked {
+    --#{$prefix}progress-bar-color: #{role(on-primary)};
+    --#{$prefix}progress-bar-bg: #{role(primary)};
+}
+
+.nav-underline {
+    --#{$prefix}nav-underline-link-active-color: #{role(on-surface)};
+}
+
+$control-padding-y: max(0px, calc(
+    (#{sys(size-control)} - #{sys(typescale-body-large-line-height)}) / 2 - var(--#{$prefix}border-width)
+));
+
+.form-control:not(.form-control-sm, .form-control-lg, .input-group-sm > .form-control, .input-group-lg > .form-control),
+.form-select:not(.form-select-sm, .form-select-lg, .input-group-sm > .form-select, .input-group-lg > .form-select),
+.input-group:not(.input-group-sm, .input-group-lg) > .input-group-text {
+    font-size: sys(typescale-body-large-size);
+    line-height: sys(typescale-body-large-line-height);
+    padding-block: $control-padding-y;
+}
+
+.btn:not(.btn-sm, .btn-lg, .btn-group-sm > .btn, .btn-group-lg > .btn, .input-group-sm > .btn, .input-group-lg > .btn) {
+    --#{$prefix}btn-font-size: #{sys(typescale-body-large-size)};
+    --#{$prefix}btn-line-height: #{sys(typescale-body-large-line-height)};
+    --#{$prefix}btn-padding-y: #{$control-padding-y};
+}

@@ -1,0 +1,1502 @@
+// Copyright (c) Tribufu
+// SPDX-License-Identifier: MIT
+
+// Surfaces
+//
+// Cards and bars take the translucency of the theme: opaque by default, smoked over the scene of a game.
+
+.card {
+    --#{$prefix}card-bg: rgba(#{role-rgb(surface-container-low)}, #{sys(surface-opacity)});
+    --#{$prefix}card-spacer-x: #{sys(space-3)};
+    --#{$prefix}card-spacer-y: #{sys(space-3)};
+    --#{$prefix}card-cap-padding-x: #{sys(space-3)};
+    --#{$prefix}card-cap-padding-y: #{sys(space-2)};
+    backdrop-filter: sys(surface-filter);
+}
+
+.navbar {
+    background-color: rgba(#{role-rgb(surface-container-low)}, #{sys(surface-opacity)});
+    backdrop-filter: sys(surface-filter);
+}
+
+.table {
+    font-size: sys(typescale-body-large-size);
+    line-height: sys(typescale-body-large-line-height);
+}
+
+.table:not(.table-sm) > :not(caption) > * > * {
+    height: calc(#{sys(size-control)} + #{sys(space-1)});
+    padding-inline: sys(space-3);
+}
+
+.table > thead {
+    --#{$prefix}table-color: var(--#{$prefix}secondary-color);
+
+    th {
+        font-weight: $font-weight-medium;
+    }
+}
+
+.list-group-flush > .list-group-item:not(.active) {
+    border-color: var(--#{$prefix}divider-color);
+}
+
+.card-header {
+    padding-top: sys(space-3);
+    font-weight: sys(typescale-title-medium-weight);
+    border-bottom: 0;
+
+    small {
+        font-weight: $font-weight-normal;
+    }
+}
+
+.card-header + .card-body {
+    padding-top: 0;
+}
+
+.card-footer {
+    border-color: var(--#{$prefix}divider-color);
+}
+
+.dropdown-menu {
+    --#{$prefix}dropdown-bg: rgba(#{role-rgb(surface-container-high)}, #{sys(overlay-opacity)});
+    --#{$prefix}dropdown-box-shadow: #{sys(elevation-level-4)};
+    --#{$prefix}dropdown-divider-bg: var(--#{$prefix}divider-color);
+    --#{$prefix}dropdown-header-color: var(--#{$prefix}secondary-color);
+    box-shadow: var(--#{$prefix}dropdown-box-shadow);
+}
+
+.modal {
+    --#{$prefix}modal-bg: rgba(#{role-rgb(surface-container-high)}, #{sys(overlay-opacity)});
+    --#{$prefix}modal-box-shadow: #{sys(elevation-level-5)};
+    --#{$prefix}modal-padding: #{sys(space-3)};
+    --#{$prefix}modal-header-padding: #{sys(space-3)};
+    --#{$prefix}modal-header-border-width: 0;
+    --#{$prefix}modal-footer-border-width: 0;
+    --#{$prefix}modal-footer-gap: 0px;
+
+    &.fade {
+        @include transition(opacity sys(motion-duration-medium) sys(motion-easing-standard));
+    }
+}
+
+.modal-footer {
+    gap: sys(space-2);
+}
+
+.offcanvas,
+.offcanvas-sm,
+.offcanvas-md,
+.offcanvas-lg,
+.offcanvas-xl,
+.offcanvas-xxl {
+    --#{$prefix}offcanvas-bg: rgba(#{role-rgb(surface-container-high)}, #{sys(overlay-opacity)});
+}
+
+.popover {
+    --#{$prefix}popover-bg: rgba(#{role-rgb(surface-container-high)}, #{sys(overlay-opacity)});
+}
+
+.toast {
+    --#{$prefix}toast-bg: rgba(#{role-rgb(surface-container-high)}, #{sys(overlay-opacity)});
+    --#{$prefix}toast-header-bg: transparent;
+    --#{$prefix}toast-box-shadow: #{sys(elevation-level-4)};
+}
+
+.toast-header {
+    border-bottom: 0;
+}
+
+.popover {
+    --#{$prefix}popover-header-bg: transparent;
+    --#{$prefix}popover-box-shadow: #{sys(elevation-level-4)};
+}
+
+.modal-header,
+.modal-footer {
+    background-color: transparent;
+}
+
+.offcanvas-header {
+    min-height: sys(size-app-bar);
+    padding-block: 0;
+    padding-inline: sys(space-3);
+    background-color: transparent;
+    border-bottom: var(--#{$prefix}border-width) solid var(--#{$prefix}border-color);
+}
+
+.offcanvas-title {
+    font-size: sys(typescale-body-large-size);
+}
+
+.dropdown-menu,
+.modal-content,
+.offcanvas,
+.popover,
+.toast {
+    backdrop-filter: sys(overlay-filter);
+    -webkit-backdrop-filter: sys(overlay-filter);
+}
+
+.modal-content {
+    box-shadow: sys(elevation-level-5);
+}
+
+.modal-backdrop,
+.offcanvas-backdrop {
+    --#{$prefix}backdrop-bg: #{role(scrim)};
+    --#{$prefix}backdrop-opacity: #{sys(scrim-opacity)};
+    --#{$prefix}offcanvas-backdrop-bg: #{role(scrim)};
+}
+
+.modal-backdrop.show,
+.offcanvas-backdrop.show {
+    opacity: sys(scrim-opacity);
+}
+
+// Buttons and navigation
+
+.btn-secondary,
+.btn-outline-secondary {
+    --#{$prefix}btn-color: var(--#{$prefix}body-color);
+    --#{$prefix}btn-bg: var(--#{$prefix}body-bg);
+    --#{$prefix}btn-border-color: var(--#{$prefix}border-color);
+    --#{$prefix}btn-hover-color: var(--#{$prefix}body-color);
+    --#{$prefix}btn-hover-bg: color-mix(
+        in srgb,
+        #{role(surface-container-high)},
+        var(--#{$prefix}state-color) calc(#{sys(state-hover)} * 100%)
+    );
+    --#{$prefix}btn-hover-border-color: var(--#{$prefix}border-color);
+    --#{$prefix}btn-active-color: var(--#{$prefix}body-color);
+    --#{$prefix}btn-active-bg: color-mix(
+        in srgb,
+        #{role(surface-container-high)},
+        var(--#{$prefix}state-color) calc(#{sys(state-pressed)} * 100%)
+    );
+    --#{$prefix}btn-active-border-color: var(--#{$prefix}control-border-color);
+    --#{$prefix}btn-disabled-color: var(--#{$prefix}secondary-color);
+    --#{$prefix}btn-disabled-bg: var(--#{$prefix}body-bg);
+    --#{$prefix}btn-disabled-border-color: var(--#{$prefix}border-color);
+}
+
+.btn-outline-secondary {
+    --#{$prefix}btn-bg: transparent;
+    --#{$prefix}btn-border-color: var(--#{$prefix}control-border-color);
+    --#{$prefix}btn-hover-border-color: var(--#{$prefix}control-border-color);
+    --#{$prefix}btn-disabled-bg: transparent;
+}
+
+.nav-pills {
+    .nav-link:not(.active, .disabled, :disabled):hover {
+        background-color: var(--#{$prefix}state-hover-bg);
+    }
+}
+
+.nav-pills .nav-link.active,
+.list-group-item.active,
+.dropdown-item.active {
+    font-weight: $font-weight-medium;
+}
+
+.navbar,
+.side-bar,
+.title-bar {
+    .btn-link {
+        --#{$prefix}btn-color: var(--#{$prefix}secondary-color);
+        --#{$prefix}btn-hover-color: var(--#{$prefix}body-color);
+        --#{$prefix}btn-active-color: var(--#{$prefix}body-color);
+    }
+}
+
+.navbar-menu-toggle {
+    --#{$prefix}btn-bg: var(--#{$prefix}body-bg);
+    --#{$prefix}btn-border-color: var(--#{$prefix}border-color);
+    --#{$prefix}btn-hover-bg: var(--#{$prefix}tertiary-bg);
+    --#{$prefix}btn-hover-border-color: var(--#{$prefix}border-color);
+    --#{$prefix}btn-active-bg: var(--#{$prefix}tertiary-bg);
+    --#{$prefix}btn-active-border-color: var(--#{$prefix}border-color);
+}
+
+// The caret is a chevron, as the select indicator and the icons are, masked to follow the text color.
+
+.dropdown-toggle::after,
+.accordion-button::after {
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+    border: 0;
+    background-color: currentcolor;
+    -webkit-mask: escape-svg(
+            url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>")
+        )
+        center / contain no-repeat;
+    mask: escape-svg(
+            url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>")
+        )
+        center / contain no-repeat;
+}
+
+.accordion {
+    --#{$prefix}accordion-active-color: var(--#{$prefix}body-color);
+    --#{$prefix}accordion-active-bg: var(--#{$prefix}state-pressed-bg);
+    --#{$prefix}accordion-btn-icon: none;
+    --#{$prefix}accordion-btn-active-icon: none;
+}
+
+.accordion-button:focus-visible {
+    outline: 2px solid role(primary);
+    outline-offset: -2px;
+}
+
+// Scrollbars take the border color, lifted toward the outline under the pointer.
+
+:root {
+    // The outline role keeps the thumb at 3:1 against the surfaces in both modes.
+    --#{$prefix}scrollbar-thumb: #{role(outline)};
+    --#{$prefix}scrollbar-thumb-hover: #{role(on-surface-variant)};
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    @media (hover: hover) and (pointer: fine) {
+        :root {
+            scrollbar-width: thin;
+            scrollbar-color: var(--#{$prefix}scrollbar-thumb) transparent;
+        }
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    ::-webkit-scrollbar {
+        width: 12px;
+        height: 12px;
+    }
+
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-corner {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        border: 3px solid transparent;
+        background: var(--#{$prefix}scrollbar-thumb);
+        background-clip: padding-box;
+        border-radius: 12px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--#{$prefix}scrollbar-thumb-hover);
+        background-clip: padding-box;
+    }
+}
+
+// Shell
+//
+// Every bar takes its size from the theme (`size` of the tokens), so the shells line up in every app and condense
+// with a condensed theme. The rail of a collapsed side bar is as wide as the app bar is tall, and the mark of the brand sits
+// centered over it, so the icons of the rail and the mark share one axis.
+
+$rail: sys(size-side-bar-collapsed);
+$control: sys(size-control);
+$icon: 20px;
+$icon-padding: calc((#{$control} - #{$icon}) / 2);
+$rail-padding: calc((#{$rail} - #{$control}) / 2);
+$bar-padding: calc(#{$rail-padding} + 4px);
+
+body {
+    overflow: hidden;
+}
+
+.min-w-0 {
+    min-width: 0;
+}
+
+.brand-wordmark {
+    font-weight: $font-weight-bold;
+    letter-spacing: -0.02em;
+}
+
+// From md up both bars start and end at the same inset, so the icon and name of the tool bar sit under the mark and
+// name of the brand, and the menus at their ends line up.
+
+$mark: calc(#{$control} - 8px);
+
+.app-bar,
+.tool-bar {
+    > .container-fluid {
+        padding-inline: $rail-padding;
+    }
+
+    @include media-breakpoint-up(md) {
+        > .container-fluid {
+            padding-inline: $bar-padding;
+        }
+    }
+}
+
+.app-bar {
+    height: sys(size-app-bar);
+    padding-top: 0;
+    padding-bottom: 0;
+
+    .brand-mark > :is(svg, img) {
+        width: $mark;
+        height: $mark;
+    }
+}
+
+// Toasts at the top of the screen sit under the app bar, never over it.
+
+.toast-container.top-0 {
+    top: sys(size-app-bar) !important;
+}
+
+.app-bar-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: $control;
+    height: $control;
+    padding: 0;
+    color: var(--#{$prefix}secondary-color);
+}
+
+.app-bar-side {
+    flex: 1 1 0;
+    min-width: min-content;
+}
+
+.app-bar-center {
+    flex: 0 1 680px;
+    min-width: 0;
+}
+
+.navbar-search-open {
+    position: relative;
+    z-index: $zindex-modal;
+}
+
+.tool-bar {
+    height: sys(size-tool-bar);
+    padding-top: 0;
+    padding-bottom: 0;
+    background-color: var(--#{$prefix}secondary-bg);
+}
+
+.tool-bar-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: $mark;
+    height: $mark;
+    color: var(--#{$prefix}secondary-color);
+
+    // A picture fills the slot as the mark does; a line icon keeps the size of the icons of the bar.
+    > img {
+        width: 100%;
+        height: 100%;
+    }
+
+    > svg {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+.tool-bar-title {
+    min-width: 0;
+    overflow: hidden;
+    font-weight: $font-weight-medium;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tool-bar-end {
+    display: flex;
+    align-items: center;
+    gap: sys(space-1);
+    min-width: 0;
+}
+
+// A choice of the context, as the view menus of the editor: no border, the value in the body color, the box shown
+// under the pointer. Its padding is the inset of the bar, so its text ends where the menus of the app bar end.
+
+// The borderless controls of the bars (the toggles and menus of the app bar, the menus of the tool bar) show a tint
+// under the pointer and while their menu is open, as the menus of the editor do.
+
+.app-bar .btn-link,
+.tool-bar-menu {
+    --#{$prefix}btn-hover-bg: var(--#{$prefix}state-hover-bg);
+    --#{$prefix}btn-active-bg: var(--#{$prefix}state-pressed-bg);
+    --#{$prefix}btn-active-border-color: transparent;
+
+    text-decoration: none;
+
+    &:hover,
+    &[aria-expanded="true"] {
+        background-color: var(--#{$prefix}btn-hover-bg);
+    }
+}
+
+.app-bar .btn-link[aria-expanded="true"] {
+    color: var(--#{$prefix}body-color);
+}
+
+// Their content is spaced by the gap alone, so the chevron keeps no margin of its own and the box is as wide on both
+// sides.
+
+.app-bar .dropdown-toggle::after,
+.tool-bar-menu::after {
+    margin-inline-start: 0;
+}
+
+.tool-bar-menu {
+    --#{$prefix}btn-color: var(--#{$prefix}body-color);
+    --#{$prefix}btn-hover-color: var(--#{$prefix}body-color);
+    --#{$prefix}btn-active-color: var(--#{$prefix}body-color);
+
+    display: inline-flex;
+    align-items: center;
+    gap: sys(space-2);
+    max-width: 16rem;
+    height: $control;
+    padding: 0 sys(space-2);
+}
+
+.tool-bar-menu-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--#{$prefix}secondary-color);
+}
+
+.tool-bar-menu-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+// On a phone a menu with an icon shows only the icon, so the name of the context keeps the room.
+
+@include media-breakpoint-down(sm) {
+    .tool-bar-menu-with-icon .tool-bar-menu-value {
+        display: none;
+    }
+}
+
+.side-bar {
+    width: sys(size-side-bar);
+    background-color: var(--#{$prefix}secondary-bg);
+    transition: width sys(motion-duration-short) sys(motion-easing-standard);
+}
+
+// Links are boxes of the size of a control. Their padding puts the icon in the same place open or collapsed, on the
+// axis of the first button of the app bar.
+
+.side-bar-nav {
+    padding: $rail-padding;
+}
+
+.side-bar-content,
+.side-bar-scroll {
+    min-height: 0;
+}
+
+.side-bar-scroll {
+    overflow: hidden auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--#{$prefix}scrollbar-thumb) transparent;
+
+    > * {
+        flex-shrink: 0;
+    }
+}
+
+.side-bar-section-title {
+    margin-block-start: sys(space-2);
+    padding-inline: $icon-padding;
+    color: var(--#{$prefix}secondary-color);
+    font-size: sys(typescale-label-medium-size);
+    font-weight: sys(typescale-label-medium-weight);
+    overflow-wrap: anywhere;
+
+    &:first-child {
+        margin-block-start: 0;
+    }
+}
+
+.side-bar-separator {
+    align-self: center;
+    width: calc(#{$control} * 0.6);
+    margin: sys(space-1) 0;
+    border-top: var(--#{$prefix}border-width) solid var(--#{$prefix}divider-color);
+}
+
+.side-bar .nav-link {
+    width: 100%;
+    text-align: start;
+    display: flex;
+    align-items: center;
+    gap: sys(space-2);
+    height: $control;
+    padding: 0 $icon-padding;
+    font-size: calc(#{sys(typescale-body-large-size)} - 1px);
+    white-space: nowrap;
+
+    &:focus-visible {
+        outline-offset: -2px;
+    }
+
+    > svg {
+        flex-shrink: 0;
+    }
+}
+
+.side-bar-panel {
+    display: flow-root;
+}
+
+.side-bar-panel.collapsing,
+.accordion-collapse.collapsing {
+    transition: height sys(motion-duration-medium) sys(motion-easing-standard);
+}
+
+.side-bar-children {
+    margin-block: sys(space-1);
+    margin-inline-start: calc(#{$control} / 2);
+    padding-inline-start: sys(space-2);
+    border-inline-start: var(--#{$prefix}border-width) solid var(--#{$prefix}divider-color);
+}
+
+.side-bar-chevron {
+    margin-inline-start: auto;
+    transition: transform sys(motion-duration-medium) sys(motion-easing-standard);
+}
+
+.side-bar [aria-expanded="true"] > .side-bar-chevron {
+    transform: rotate(180deg);
+}
+
+.side-bar.side-bar-collapsed {
+    width: $rail;
+
+    .nav-link {
+        width: $control;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .side-bar-scroll {
+        scrollbar-width: none;
+    }
+
+    .side-bar-scroll::-webkit-scrollbar {
+        width: 0;
+        height: 0;
+    }
+}
+
+// A button or a menu item with an icon keeps it the same gap away from its label, whatever the markup.
+
+.btn:has(> svg),
+.dropdown-item:has(> svg) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: sys(space-2);
+
+    > svg {
+        flex-shrink: 0;
+    }
+}
+
+.dropdown-item:has(> svg) {
+    display: flex;
+    justify-content: flex-start;
+}
+
+// A button that holds only an icon is a square control, the same size as the fields beside it.
+
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: $control;
+    height: $control;
+    padding: 0;
+}
+
+// File upload: a field that takes a dropped file, tinted like any control while the pointer or a file is over it.
+
+.file-upload {
+    cursor: pointer;
+    border: var(--#{$prefix}border-width) dashed var(--#{$prefix}control-border-color);
+    border-radius: var(--#{$prefix}border-radius);
+
+    &:hover {
+        background-color: var(--#{$prefix}state-hover-bg);
+    }
+}
+
+.file-upload-active {
+    border-color: var(--#{$prefix}primary);
+    background-color: var(--#{$prefix}state-pressed-bg);
+}
+
+.file-upload-banner,
+.file-upload-file {
+    width: 9rem;
+    height: 4rem;
+    color: var(--#{$prefix}secondary-color);
+    background-color: var(--#{$prefix}tertiary-bg);
+    border-radius: var(--#{$prefix}border-radius-sm);
+}
+
+.file-upload-file {
+    width: 4rem;
+}
+
+// Tables
+
+.data-table-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: sys(space-2);
+}
+
+.data-table-search {
+    flex: 1 1 240px;
+    min-width: 0;
+}
+
+.data-table-actions {
+    display: flex;
+    gap: sys(space-2);
+    margin-inline-start: auto;
+}
+
+.data-table-check {
+    width: 1%;
+}
+
+// Cells keep to one line and the table scrolls sideways on a phone, so a name never breaks in the middle.
+
+.data-table td {
+    white-space: nowrap;
+}
+
+@include media-breakpoint-down(sm) {
+    .data-table-search {
+        flex-basis: 100%;
+    }
+}
+
+// The rows already end on a rule, so the footer adds none of its own.
+
+.data-table-footer {
+    border-top: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: sys(space-3);
+}
+
+.data-table-limit {
+    width: auto;
+}
+
+.mobile-tabs {
+    min-height: sys(size-mobile-tabs);
+    background-color: var(--#{$prefix}tertiary-bg);
+
+    > .nav {
+        gap: sys(space-2);
+        padding: sys(space-2);
+    }
+}
+
+.mobile-tabs .mobile-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    justify-content: center;
+    padding: sys(space-1);
+    border-radius: var(--#{$prefix}border-radius);
+}
+
+.mobile-tab-label {
+    max-width: 100%;
+    font-size: sys(typescale-label-medium-size);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.navigation-drawer {
+    --#{$prefix}offcanvas-padding-x: #{sys(space-2)};
+    --#{$prefix}offcanvas-padding-y: #{sys(space-2)};
+    --#{$prefix}offcanvas-border-width: var(--#{$prefix}border-width);
+
+    &.offcanvas-start {
+        --#{$prefix}offcanvas-width: #{sys(size-side-bar)};
+        --#{$prefix}offcanvas-bg: rgba(#{role-rgb(surface-container-low)}, #{sys(overlay-opacity)});
+
+        .offcanvas-body {
+            padding: 0;
+        }
+    }
+
+    &.offcanvas-bottom {
+        max-height: min(65dvh, 24rem);
+
+        .side-bar-nav {
+            padding: 0;
+        }
+
+        .side-bar-footer {
+            padding-block-start: sys(space-1);
+        }
+
+        .side-bar-section-title {
+            padding-inline: sys(space-2);
+        }
+
+        .side-bar .nav-link {
+            height: auto;
+            min-height: 44px;
+            padding: sys(space-1) sys(space-2);
+        }
+    }
+
+    .btn-close {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        margin: 0;
+        margin-inline-start: auto;
+    }
+
+    .offcanvas-body {
+        display: flex;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .side-bar-drawer {
+        width: 100%;
+        background: transparent;
+    }
+}
+
+// The bars of a window that draws its own frame.
+
+.title-bar {
+    height: sys(size-title-bar);
+    padding: 0 sys(space-2);
+    font-size: sys(typescale-body-medium-size);
+    background-color: var(--#{$prefix}body-bg);
+}
+
+.title-bar-side {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.title-bar-title {
+    color: var(--#{$prefix}secondary-color);
+}
+
+.status-bar {
+    height: sys(size-status-bar);
+    font-size: sys(typescale-body-small-size);
+    color: var(--#{$prefix}secondary-color);
+    background-color: var(--#{$prefix}body-bg);
+}
+
+// A vertical rule takes the border, not the text color.
+
+.vr {
+    width: var(--#{$prefix}border-width);
+    min-height: 1em;
+    background-color: var(--#{$prefix}divider-color);
+    opacity: 1;
+}
+
+.badge.bg-secondary {
+    color: var(--#{$prefix}body-color);
+    background-color: var(--#{$prefix}state-pressed-bg) !important;
+}
+
+// A button that sits among badges, such as one that adds a tag, is as small as they are, its dashed border telling it
+// apart from them.
+
+.btn.btn-tag {
+    min-height: 0;
+    padding: $badge-padding-y $badge-padding-x;
+    font-size: $badge-font-size;
+    font-weight: $badge-font-weight;
+    line-height: 1;
+    border-style: dashed;
+    border-radius: $badge-border-radius;
+
+    &:has(> svg) {
+        gap: sys(space-1);
+    }
+
+    > svg {
+        width: 1em;
+        height: 1em;
+    }
+}
+
+.badge.bg-light {
+    color: $dark;
+}
+
+.badge.bg-dark {
+    color: $light;
+}
+
+.text-bg-secondary {
+    color: #{role(surface)} !important;
+}
+
+// Page
+
+// Every block of a page is spaced by its bottom margin alone, and the page starts under the same space.
+
+.app-main-content {
+    padding-top: sys(space-4);
+}
+
+.page-breadcrumb {
+    .breadcrumb {
+        flex-wrap: nowrap;
+        margin-bottom: 0;
+        overflow: hidden;
+    }
+
+    // On a phone the trail keeps to one line: the page, the last item, gives way first.
+
+    .breadcrumb-item {
+        flex-shrink: 0;
+        white-space: nowrap;
+
+        &.active {
+            flex-shrink: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+}
+
+// The trail at the top of a page is a row as tall as a link of the side bar and as far from the bar above, so it
+// lines up with the first link.
+
+.app-main-content > .page-breadcrumb:first-child {
+    display: flex;
+    align-items: center;
+    min-height: $control;
+    margin-top: calc(#{$rail-padding} - #{sys(space-4)});
+}
+
+// The trail repeated at the end of a page keeps the same space from the block above it.
+
+.app-main-content > .page-breadcrumb:last-child {
+    margin-top: sys(space-4);
+}
+
+.page-header h2 {
+    font-size: sys(typescale-headline-small-size);
+    line-height: sys(typescale-headline-small-line-height);
+    font-family: sys(typeface-brand);
+    font-weight: sys(typescale-headline-small-weight);
+    letter-spacing: sys(typescale-headline-small-tracking);
+}
+
+.page-header p {
+    font-size: sys(typescale-body-large-size);
+    line-height: sys(typescale-body-large-line-height);
+}
+
+.page-header-icon {
+    width: 48px;
+    height: 48px;
+}
+
+.page-tabs-link {
+    display: flex;
+    align-items: center;
+    gap: sys(space-2);
+    white-space: nowrap;
+}
+
+.page-tabs .nav-underline {
+    --#{$prefix}nav-underline-gap: #{sys(space-4)};
+    flex-wrap: wrap;
+    border-bottom: var(--#{$prefix}border-width) solid var(--#{$prefix}border-color);
+}
+
+.page-tabs .nav-link {
+    min-height: sys(size-control);
+    font-weight: $font-weight-medium;
+}
+
+// On phones the tabs are one full-width button that names the open section, with the chevron at its end.
+
+.page-tabs-toggle {
+    display: flex;
+    align-items: center;
+    gap: sys(space-2);
+    width: 100%;
+    min-height: sys(size-control);
+    padding: sys(space-1) sys(space-2);
+    color: var(--#{$prefix}body-color);
+    font-weight: $font-weight-medium;
+    text-align: start;
+    border-color: var(--#{$prefix}control-border-color);
+
+    &::after {
+        margin-left: auto;
+    }
+}
+
+.page-tabs-count {
+    font-weight: $font-weight-medium;
+}
+
+.summary-value {
+    font-size: sys(typescale-headline-small-size);
+    line-height: sys(typescale-headline-small-line-height);
+    font-variant-numeric: tabular-nums;
+}
+
+.property-list-row {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    gap: sys(space-3);
+    padding: sys(space-2) 0;
+    border-bottom: var(--#{$prefix}border-width) solid var(--#{$prefix}divider-color);
+
+    &:last-child {
+        border-bottom: 0;
+    }
+}
+
+// The icon of a search field sits inside it at the spacing of the theme, so it condenses with the editor.
+
+.search-field-icon {
+    position: absolute;
+    top: 50%;
+    left: sys(space-3);
+    width: 1em;
+    height: 1em;
+    transform: translateY(-50%);
+    color: var(--#{$prefix}secondary-color);
+    pointer-events: none;
+}
+
+.search-field .search-field-input {
+    padding-left: calc(#{sys(space-3)} * 2 + 1em);
+}
+
+.empty-state-icon {
+    display: inline-flex;
+    padding: sys(space-3);
+    color: var(--#{$prefix}secondary-color);
+    background-color: var(--#{$prefix}body-bg);
+    border: var(--#{$prefix}border-width) solid var(--#{$prefix}border-color);
+    border-radius: var(--#{$prefix}border-radius-lg);
+}
+
+// Search
+//
+// The panel drops under the search of the bar instead of the middle of the screen. Its translucency comes from the
+// floating parts above.
+
+.search-modal {
+    max-width: 680px;
+    margin-top: 4.5rem;
+}
+
+.search-modal-end {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    max-width: none;
+    padding-right: calc(var(--#{$prefix}gutter-x, #{$grid-gutter-width}) * 0.5);
+    padding-left: calc(var(--#{$prefix}gutter-x, #{$grid-gutter-width}) * 0.5);
+    margin-right: auto;
+    margin-left: auto;
+
+    @each $breakpoint, $container-max-width in $container-max-widths {
+        @include media-breakpoint-up($breakpoint) {
+            max-width: $container-max-width;
+        }
+    }
+
+    .modal-content {
+        width: 480px;
+        max-width: 100%;
+    }
+}
+
+@include media-breakpoint-down(sm) {
+    .search-modal:not(.search-modal-end) {
+        max-width: none;
+        margin-right: 0.5rem;
+        margin-left: 0.5rem;
+    }
+}
+
+.search-modal-content {
+    overflow: hidden;
+}
+
+.search-modal-field {
+    border-bottom: var(--#{$prefix}border-width) solid var(--#{$prefix}border-color);
+}
+
+.search-modal-field .search-field .form-control {
+    min-height: sys(size-app-bar);
+    padding-block: sys(space-2);
+    font-size: sys(typescale-body-large-size);
+    line-height: sys(typescale-body-large-line-height);
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    &:focus {
+        box-shadow: none;
+    }
+
+    &:focus-visible {
+        outline-color: role(on-surface-variant);
+        outline-offset: -4px;
+    }
+}
+
+.search-modal-results {
+    max-height: 370px;
+    padding: 0.5rem;
+    overflow-y: auto;
+}
+
+.search-modal-results .list-group-flush > .list-group-item {
+    color: var(--#{$prefix}secondary-color);
+    background-color: transparent;
+    border: 0;
+    border-radius: var(--#{$prefix}border-radius);
+
+    &:is(:hover, :focus-visible) {
+        color: var(--#{$prefix}body-color);
+        background-color: var(--#{$prefix}state-hover-bg);
+    }
+
+    &.search-modal-selected {
+        color: var(--#{$prefix}body-color);
+        background-color: var(--#{$prefix}state-pressed-bg);
+    }
+}
+
+.theme-menu {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+// Menus of the app bar
+
+.account-menu {
+    width: min(320px, calc(100vw - 1rem));
+}
+
+// The toggles with a label are as tall as the icon toggles and keep the inset of the menus of the tool bar, so every
+// tinted box of the bars has the same height and the ends of the two bars line up.
+
+.account-menu-toggle {
+    height: $control;
+    padding: 0 sys(space-2);
+}
+
+.account-menu-toggle {
+    max-width: 240px;
+}
+
+.theme-submenu {
+    min-width: 200px;
+}
+
+// The languages open beside the account menu, as wide as their names, and scroll inside the panel, which clips them to
+// its corners.
+
+.language-submenu {
+    width: 240px;
+}
+
+.language-submenu-list {
+    max-height: 340px;
+}
+
+.language-flag {
+    width: 1em;
+    height: 1em;
+}
+
+// On a phone the languages take a panel between the app bar and the bottom tabs, which it leaves visible: its backdrop
+// only catches a tap outside it.
+
+$language-modal-gap: sys(space-2);
+
+.language-modal {
+    max-width: none;
+    height: calc(100% - #{sys(size-app-bar)} - #{sys(size-mobile-tabs)} - 4 * #{$language-modal-gap});
+    margin: calc(#{sys(size-app-bar)} + #{$language-modal-gap}) $language-modal-gap
+        calc(#{sys(size-mobile-tabs)} + #{$language-modal-gap});
+
+    .modal-content {
+        box-shadow: var(--#{$prefix}box-shadow-lg);
+    }
+}
+
+.language-modal-backdrop.show {
+    opacity: 0;
+}
+
+.notification-menu {
+    width: min(320px, calc(100vw - 1rem));
+}
+
+// On a phone the bell sits away from the edge, so an end-aligned panel would hang off the screen: it is centered on
+// the viewport instead, at the height it would have had.
+
+@include media-breakpoint-down(sm) {
+    .dropdown-menu.notification-menu {
+        position: fixed;
+        top: auto;
+        right: auto;
+        left: 50%;
+        width: min(360px, calc(100vw - 1rem));
+        transform: translateX(-50%);
+    }
+}
+
+.notification-menu-list {
+    max-height: 370px;
+}
+
+.notification-menu-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.125rem;
+}
+
+.notification-menu-text {
+    min-width: 0;
+}
+
+.notification-menu-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+// Menus of a title bar read as words, without the caret of a dropdown.
+
+.title-bar .dropdown-toggle::after {
+    display: none;
+}
+
+// Whoever asks the system for less transparency gets opaque surfaces and overlays.
+
+@media (prefers-reduced-transparency: reduce) {
+    :root,
+    [data-tbf-theme] {
+        --#{$prefix}sys-surface-opacity: 1;
+        --#{$prefix}sys-surface-filter: none;
+        --#{$prefix}sys-overlay-opacity: 1;
+        --#{$prefix}sys-overlay-filter: none;
+    }
+}
+
+// Map
+//
+// A Leaflet map with its own controls laid over it: the tools at the top start, the toggles at the top end, the layer
+// at the bottom start and the position at the bottom center. Leaflet's own chrome is left off, but its notice.
+
+.map-view {
+    --#{$prefix}map-surface: rgba(#{role-rgb(surface-container-high)}, #{sys(overlay-opacity)});
+
+    position: relative;
+    isolation: isolate;
+    height: clamp(280px, 54dvh, 600px);
+    overflow: hidden;
+    border: var(--#{$prefix}border-width) solid var(--#{$prefix}border-color);
+    border-radius: var(--#{$prefix}border-radius);
+}
+
+// A map that fills the page instead of sitting in it as a block.
+
+.map-view-fill {
+    height: auto;
+    border: 0;
+    border-radius: 0;
+}
+
+.map-view-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.map-view-canvas.leaflet-container {
+    background-color: var(--#{$prefix}body-bg);
+    color: var(--#{$prefix}body-color);
+    font-family: var(--#{$prefix}font-sans-serif);
+}
+
+.map-view-overlay {
+    position: absolute;
+    z-index: 1;
+
+    .btn {
+        --#{$prefix}btn-bg: var(--#{$prefix}map-surface);
+        --#{$prefix}btn-hover-bg: color-mix(in srgb, var(--#{$prefix}map-surface), #{role(on-surface)} 8%);
+        --#{$prefix}btn-active-bg: color-mix(in srgb, var(--#{$prefix}map-surface), #{role(on-surface)} 12%);
+        --#{$prefix}btn-disabled-bg: var(--#{$prefix}map-surface);
+        backdrop-filter: sys(overlay-filter);
+    }
+}
+
+.map-view-tools {
+    inset-block-start: sys(space-2);
+    inset-inline-start: sys(space-2);
+    display: flex;
+    flex-direction: column;
+    gap: sys(space-2);
+}
+
+.map-view-toggles {
+    inset-block-start: sys(space-2);
+    inset-inline-end: sys(space-2);
+
+    .form-check-input {
+        float: none;
+        width: 1rem;
+        height: 1rem;
+        margin: 0;
+    }
+}
+
+.map-view-layers {
+    inset-block-end: sys(space-2);
+    inset-inline-start: sys(space-2);
+    z-index: 2;
+
+    // The menu opens upward, so the toggle carries its own chevron.
+    .dropdown-toggle::after {
+        display: none;
+    }
+}
+
+.map-view-position {
+    inset-block-end: sys(space-2);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.map-view-panel,
+.map-view-canvas .map-view-label {
+    padding: sys(space-1) sys(space-2);
+    color: var(--#{$prefix}body-color);
+    background-color: var(--#{$prefix}map-surface);
+    border: var(--#{$prefix}border-width) solid var(--#{$prefix}border-color);
+    border-radius: var(--#{$prefix}border-radius);
+    backdrop-filter: sys(overlay-filter);
+    font-size: sys(typescale-body-medium-size);
+    box-shadow: none;
+}
+
+.map-view-panel {
+    display: flex;
+    align-items: center;
+    min-height: $control;
+}
+
+// The labels printed over the map keep to the small size, so they cover as little of it as they can.
+
+.map-view-position,
+.map-view-canvas .map-view-label {
+    min-height: 0;
+    font-size: sys(typescale-body-small-size);
+}
+
+.map-view-canvas .map-view-label::before {
+    display: none;
+}
+
+.map-view-marker {
+    background-color: var(--#{$prefix}primary);
+    border: 2px solid #{role(on-primary)};
+    border-radius: 50%;
+}
+
+// The notice of the tiles stays, as their license asks, on the surface of the other panels. Leaflet's sheet loads
+// after this one with the same weight, so the rule carries one class more.
+
+.map-view .map-view-canvas .leaflet-control-attribution {
+    margin: 0 sys(space-2) sys(space-2) 0;
+    padding: sys(space-1) sys(space-2);
+    color: var(--#{$prefix}body-color);
+    background-color: var(--#{$prefix}map-surface);
+    border: var(--#{$prefix}border-width) solid var(--#{$prefix}border-color);
+    border-radius: var(--#{$prefix}border-radius);
+    backdrop-filter: sys(overlay-filter);
+    font-size: sys(typescale-body-small-size);
+
+    a {
+        color: var(--#{$prefix}link-color);
+    }
+}
+
+// Split
+//
+// A column with the content in its middle, the same space on both sides, and a solid half (or a picture) beside it.
+// Phones get only the column, with the brand, the content and the footer centered.
+
+// The body never scrolls under the shells, so the layout scrolls itself when its content is taller than the screen.
+
+.split-layout {
+    display: flex;
+    height: 100dvh;
+    overflow-y: auto;
+    background-color: var(--#{$prefix}body-bg);
+}
+
+.split-layout-side {
+    display: flex;
+    flex: 0 0 100%;
+    justify-content: center;
+    padding: sys(space-5) sys(space-4);
+
+    @include media-breakpoint-up(md) {
+        flex-basis: 50%;
+        padding-inline: clamp(#{sys(space-5)}, 4vw, calc(2 * #{sys(space-5)}));
+        background-color: var(--#{$prefix}tertiary-bg);
+        border-inline-end: var(--#{$prefix}border-width) solid var(--#{$prefix}border-color);
+    }
+
+    @include media-breakpoint-up(lg) {
+        flex-basis: 40%;
+    }
+
+    @include media-breakpoint-up(xl) {
+        flex-basis: 33.333%;
+    }
+}
+
+.split-layout-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 420px;
+
+    @include media-breakpoint-up(md) {
+        max-width: 480px;
+    }
+}
+
+.split-layout-brand {
+    display: flex;
+    justify-content: center;
+    margin-bottom: sys(space-5);
+
+    @include media-breakpoint-up(md) {
+        justify-content: flex-start;
+    }
+}
+
+.split-layout-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-grow: 1;
+}
+
+// The title and its line of help center on phones with the brand, and align to the start beside the art.
+
+.split-layout-heading {
+    margin-bottom: sys(space-4);
+    text-align: center;
+
+    @include media-breakpoint-up(md) {
+        text-align: start;
+    }
+}
+
+.split-layout-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: sys(space-3);
+    margin-top: sys(space-5);
+    font-size: sys(typescale-body-medium-size);
+
+    @include media-breakpoint-up(md) {
+        justify-content: flex-start;
+    }
+}
+
+.split-layout-art {
+    display: none;
+    flex: 1 1 auto;
+    overflow: hidden;
+
+    @include media-breakpoint-up(md) {
+        display: block;
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+// Content in the other half scrolls on its own beside the column, and follows the column on phones.
+
+.split-layout:has(> .split-layout-aside) {
+    flex-wrap: wrap;
+
+    @include media-breakpoint-up(md) {
+        flex-wrap: nowrap;
+    }
+}
+
+.split-layout-aside {
+    flex: 1 1 100%;
+    min-width: 0;
+    padding: sys(space-4);
+
+    @include media-breakpoint-up(md) {
+        flex-basis: 0;
+        max-height: 100dvh;
+        padding: sys(space-5) sys(space-4);
+        overflow: auto;
+    }
+}

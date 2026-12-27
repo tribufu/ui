@@ -1,0 +1,49 @@
+// Copyright (c) Tribufu
+// SPDX-License-Identifier: MIT
+
+@import "@tribufu/ui/styles.scss";
+
+// Showcase
+
+.swatch {
+    height: 72px;
+    border: var(--tbf-border-width) solid var(--tbf-border-color);
+    border-radius: var(--tbf-border-radius);
+}
+
+.theme-preview {
+    color: var(--tbf-body-color);
+    background-color: var(--tbf-body-bg);
+    border: var(--tbf-border-width) solid var(--tbf-border-color);
+    border-radius: var(--tbf-border-radius-lg);
+    font-family: var(--tbf-sys-typeface-plain);
+}
+
+.theme-preview-chip {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    border: var(--tbf-border-width) solid var(--tbf-border-color);
+}
+
+.overlay-stage {
+    position: relative;
+    min-height: 220px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(var(--tbf-sys-color-primary-rgb), 0.8), transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(var(--tbf-sys-color-tertiary-rgb), 0.8), transparent 45%),
+        var(--tbf-body-bg);
+    border-radius: var(--tbf-border-radius-lg);
+}
+
+.overlay-sample {
+    position: absolute;
+    inset: 2rem 3rem;
+    padding: 1.5rem;
+    background-color: rgba(var(--tbf-sys-color-surface-container-high-rgb), var(--tbf-sys-overlay-opacity));
+    backdrop-filter: var(--tbf-sys-overlay-filter);
+    border: var(--tbf-border-width) solid var(--tbf-border-color);
+    border-radius: var(--tbf-border-radius-lg);
+    box-shadow: var(--tbf-sys-elevation-level-4);
+}

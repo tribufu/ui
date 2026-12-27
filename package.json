@@ -1,0 +1,16 @@
+{
+    "name": "@tribufu/ui-workspace",
+    "version": "0.0.0",
+    "description": "React components and design tokens of Tribufu",
+    "author": "Tribufu <contact@tribufu.com>",
+    "license": "MIT",
+    "private": true,
+    "type": "module",
+    "packageManager": "pnpm@9.12.3",
+    "scripts": {
+        "build": "pnpm --recursive build",
+        "dev": "pnpm --filter \"./packages/*\" build && pnpm --filter @tribufu/ui-showcase dev",
+        "tokens": "pnpm --filter @tribufu/tokens build",
+        "typecheck": "pnpm --filter \"./packages/*\" build && pnpm --recursive typecheck"
+    }
+}

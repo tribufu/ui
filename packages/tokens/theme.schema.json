@@ -1,0 +1,105 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://tribufu.com/schemas/theme.json",
+    "title": "Tribufu theme",
+    "description": "A theme is a set of Material 3 tokens. A theme that extends another only lists what it changes.",
+    "type": "object",
+    "required": ["id", "name", "family", "color_scheme"],
+    "properties": {
+        "$schema": { "type": "string" },
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "family": {
+            "type": "string",
+            "description": "Themes of one family are the light and dark modes of the same look; Auto picks between them."
+        },
+        "color_scheme": { "enum": ["light", "dark"] },
+        "extends": { "type": "string", "description": "The id of the theme this one starts from." },
+        "kind": {
+            "enum": ["product", "accessibility", "collectible"],
+            "description": "A product theme is the look of an app; an accessibility theme is offered beside it; a collectible theme is one a player unlocks for their profile, never the default of an app."
+        },
+        "stylesheet": {
+            "type": "string",
+            "description": "A CSS file beside the theme, web only, nested under the theme: gradients, glass, bevels that tokens cannot say."
+        },
+        "colors": {
+            "type": "object",
+            "propertyNames": { "pattern": "^[a-z]+(_[a-z]+)*$" },
+            "additionalProperties": { "$ref": "#/$defs/color" }
+        },
+        "typeface": {
+            "type": "object",
+            "properties": {
+                "brand": { "type": "string" },
+                "plain": { "type": "string" },
+                "code": { "type": "string" },
+                "display": { "type": "string" },
+                "weight_regular": { "type": "number" },
+                "weight_medium": { "type": "number" },
+                "weight_bold": { "type": "number" }
+            },
+            "additionalProperties": false
+        },
+        "typescale": {
+            "type": "object",
+            "additionalProperties": {
+                "type": "object",
+                "required": ["size", "line_height", "weight", "tracking"],
+                "properties": {
+                    "size": { "$ref": "#/$defs/length" },
+                    "line_height": { "$ref": "#/$defs/length" },
+                    "weight": { "type": "number" },
+                    "tracking": { "$ref": "#/$defs/length" }
+                },
+                "additionalProperties": false
+            }
+        },
+        "shape": { "type": "object", "additionalProperties": { "$ref": "#/$defs/length" } },
+        "space": { "type": "object", "additionalProperties": { "$ref": "#/$defs/length" } },
+        "size": {
+            "type": "object",
+            "description": "The bars of the shell: their height, and the width of the side bar open and as a rail.",
+            "additionalProperties": { "$ref": "#/$defs/length" }
+        },
+        "border": {
+            "type": "object",
+            "properties": { "width": { "$ref": "#/$defs/length" } },
+            "additionalProperties": false
+        },
+        "surface": {
+            "type": "object",
+            "description": "Translucency of cards and panels: 1 is opaque.",
+            "properties": {
+                "opacity": { "$ref": "#/$defs/fraction" },
+                "blur": { "$ref": "#/$defs/length" }
+            },
+            "additionalProperties": false
+        },
+        "overlay": {
+            "type": "object",
+            "description": "Translucency of the parts that float: dropdowns, modals, offcanvas, popovers, toasts.",
+            "properties": {
+                "opacity": { "$ref": "#/$defs/fraction" },
+                "blur": { "$ref": "#/$defs/length" },
+                "saturate": { "type": "number", "minimum": 0 }
+            },
+            "additionalProperties": false
+        },
+        "scrim": {
+            "type": "object",
+            "properties": { "opacity": { "$ref": "#/$defs/fraction" } },
+            "additionalProperties": false
+        },
+        "elevation": { "type": "object", "additionalProperties": { "type": "string" } },
+        "state": { "type": "object", "additionalProperties": { "$ref": "#/$defs/fraction" } },
+        "motion": { "type": "object", "additionalProperties": { "type": "string" } }
+    },
+    "additionalProperties": false,
+    "$defs": {
+        "color": { "type": "string", "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$" },
+        "length": { "type": "string", "pattern": "^-?[0-9.]+(px|rem|em|%)$" },
+        "fraction": { "type": "number", "minimum": 0, "maximum": 1 }
+    }
+}
