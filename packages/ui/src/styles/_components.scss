@@ -312,6 +312,11 @@ body {
     min-width: 0;
 }
 
+.brand-mark > :is(svg, img):not([width]) {
+    width: 32px;
+    height: 32px;
+}
+
 .brand-wordmark {
     font-weight: $font-weight-bold;
     letter-spacing: -0.02em;

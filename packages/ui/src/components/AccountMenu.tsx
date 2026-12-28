@@ -4,7 +4,7 @@
 import type { ReactNode } from "react";
 import { Dropdown } from "react-bootstrap";
 import { LuCircleUser, LuLogIn, LuLogOut, LuUser, LuUserCog, LuUserPlus } from "react-icons/lu";
-import { Form } from "react-router";
+import { Form, Link } from "react-router";
 import Avatar from "./Avatar.js";
 import LanguageSubmenu, { type Language } from "./LanguageSubmenu.js";
 import ThemeSubmenu from "./ThemeSubmenu.js";
@@ -14,6 +14,7 @@ export interface AccountMenuUser {
     name: string;
     /** Shown as `@handle` at the top of the menu. */
     handle?: string | null;
+    email?: string | null;
     picture?: string | null;
 }
 
@@ -24,11 +25,15 @@ export interface AccountMenuProps {
     profileUrl?: string;
     /** Where the account is managed, on Account. */
     accountUrl?: string;
+    /** The route where the account is managed, for an app that does it itself, instead of `accountUrl`. */
+    accountTo?: string;
     /** Sign in and sign up. Without them the menu has neither, as when sign in is turned off. */
     signInUrl?: string;
     signUpUrl?: string;
     /** The route that signs out, posted to. Without it the menu has no sign out. */
     signOutAction?: string;
+    /** Signs out without leaving the page, instead of `signOutAction`. */
+    onSignOut?: () => void;
     /** The languages of the app, each in its own name. */
     languages: Language[];
     onLanguageChange?: (code: string) => void;
@@ -43,14 +48,27 @@ export default function AccountMenu({
     user,
     profileUrl,
     accountUrl,
+    accountTo,
     signInUrl,
     signUpUrl,
     signOutAction,
+    onSignOut,
     languages,
     onLanguageChange,
     children,
 }: AccountMenuProps) {
     const { t } = useUiTranslation();
+    const signOutItem = (
+        <Dropdown.Item
+            as="button"
+            type={onSignOut ? "button" : "submit"}
+            className="d-flex align-items-center gap-2 text-danger"
+            onClick={onSignOut}
+        >
+            <LuLogOut aria-hidden="true" />
+            {t("logout")}
+        </Dropdown.Item>
+    );
     const label = user ? user.name : t("login");
 
     return (
@@ -76,6 +94,9 @@ export default function AccountMenu({
                             {user.handle && (
                                 <span className="small text-body-secondary text-truncate">@{user.handle}</span>
                             )}
+                            {user.email && (
+                                <span className="small text-body-secondary text-truncate">{user.email}</span>
+                            )}
                         </Dropdown.ItemText>
                         <Dropdown.Divider />
                         {profileUrl && (
@@ -90,25 +111,28 @@ export default function AccountMenu({
                                 {t("manage_account")}
                             </Dropdown.Item>
                         )}
-                        {(profileUrl || accountUrl) && <Dropdown.Divider />}
+                        {accountTo && (
+                            <Dropdown.Item as={Link} to={accountTo} className="d-flex align-items-center gap-2">
+                                <LuUserCog aria-hidden="true" />
+                                {t("manage_account")}
+                            </Dropdown.Item>
+                        )}
+                        {(profileUrl || accountUrl || accountTo) && <Dropdown.Divider />}
                     </>
                 )}
                 {children}
                 <ThemeSubmenu />
                 <LanguageSubmenu languages={languages} onChange={onLanguageChange} />
-                {user && signOutAction && (
+                {user && (onSignOut || signOutAction) && (
                     <>
                         <Dropdown.Divider />
-                        <Form method="post" action={signOutAction} reloadDocument>
-                            <Dropdown.Item
-                                as="button"
-                                type="submit"
-                                className="d-flex align-items-center gap-2 text-danger"
-                            >
-                                <LuLogOut aria-hidden="true" />
-                                {t("logout")}
-                            </Dropdown.Item>
-                        </Form>
+                        {onSignOut ? (
+                            signOutItem
+                        ) : (
+                            <Form method="post" action={signOutAction} reloadDocument>
+                                {signOutItem}
+                            </Form>
+                        )}
                     </>
                 )}
                 {!user && (signInUrl || signUpUrl) && (

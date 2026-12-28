@@ -7,7 +7,10 @@ import { Link } from "react-router";
 export interface BrandProps {
     /** The name of the product. */
     name: ReactNode;
-    /** The mark beside the name: an `svg` or an `img`, which the app bar sizes. */
+    /**
+     * The mark beside the name: an `svg` or an `img`. The app bar sizes it, and elsewhere it is 32px unless it has a
+     * width of its own.
+     */
     mark?: ReactNode;
     /** Where the brand leads: the start of the product. */
     to?: string;

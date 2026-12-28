@@ -41,6 +41,7 @@ export { default as SummaryCards, type SummaryCardsProps, type SummaryWidget } f
 export { default as ThemeMenu, type ThemeMenuProps } from "./components/ThemeMenu.js";
 export { default as ThemeSubmenu, type ThemeSubmenuProps } from "./components/ThemeSubmenu.js";
 export { default as ThemeProvider, type ThemeProviderProps } from "./components/ThemeProvider.js";
+export { default as ThemeScript, type ThemeScriptProps } from "./components/ThemeScript.js";
 export { default as TitleBar, type TitleBarProps } from "./components/TitleBar.js";
 export { default as ToolBar, type ToolBarProps } from "./components/ToolBar.js";
 export { default as ToolBarMenu, type ToolBarMenuOption, type ToolBarMenuProps } from "./components/ToolBarMenu.js";

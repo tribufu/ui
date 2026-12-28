@@ -13,9 +13,10 @@ export interface PaginatedResult<T> {
     page: number;
     limit: number;
     total: number;
-    totalPages: number;
-    hasPreviousPage: boolean;
-    hasNextPage: boolean;
+    /** Counted from the total when the API does not tell. */
+    totalPages?: number;
+    hasPreviousPage?: boolean;
+    hasNextPage?: boolean;
     results: T[];
 }
 
@@ -48,6 +49,10 @@ export interface DataTableProps<T> {
     onLimitChange?: (limit: number) => void;
     onSelectionChange?: (selected: (string | number)[]) => void;
     onDeleteSelected?: (selected: (string | number)[]) => void;
+    /** More of what can be done to the selection: `Dropdown.Item`s, disabled while it is empty. */
+    selectionActions?: ReactNode;
+    /** Takes the place of the count and the pages, for a collection that has no total. */
+    footer?: ReactNode;
 }
 
 const DEFAULT_LIMIT_OPTIONS = [10, 25, 50, 100];
@@ -96,13 +101,17 @@ export default function DataTable<T>({
     onLimitChange,
     onSelectionChange,
     onDeleteSelected,
+    selectionActions,
+    footer,
 }: DataTableProps<T>) {
     const { t, language } = useUiTranslation();
     const [selected, setSelected] = useState<Set<string | number>>(new Set());
 
     const { results } = result;
-    const totalPages = Math.max(1, result.totalPages);
+    const totalPages = Math.max(1, result.totalPages ?? Math.ceil(result.total / result.limit));
     const page = Math.min(Math.max(1, result.page), totalPages);
+    const hasPreviousPage = result.hasPreviousPage ?? page > 1;
+    const hasNextPage = result.hasNextPage ?? page < totalPages;
     const start = result.total === 0 ? 0 : (page - 1) * result.limit + 1;
     const end = start === 0 ? 0 : start + results.length - 1;
     const pageItems = useMemo(() => getPageItems(page, totalPages), [page, totalPages]);
@@ -190,6 +199,7 @@ export default function DataTable<T>({
                                         <LuSquareDashed aria-hidden="true" />
                                         {t("clear_selection")}
                                     </Dropdown.Item>
+                                    {selectionActions}
                                     <Dropdown.Divider />
                                     <Dropdown.Item
                                         className="d-flex align-items-center gap-2 text-danger"
@@ -277,58 +287,62 @@ export default function DataTable<T>({
                 </tbody>
             </Table>
             <Card.Footer className="data-table-footer">
-                <div className="d-flex flex-wrap align-items-center gap-3 text-body-secondary">
-                    <span>
-                        {result.total === 0
-                            ? t("showing_no_results")
-                            : t("showing_results", {
-                                  start: format(start),
-                                  end: format(end),
-                                  total: format(result.total),
-                              })}
-                    </span>
-                    {selected.size > 0 && <span>{t("selected", { total: format(selected.size) })}</span>}
-                </div>
-                <div className="d-flex flex-wrap align-items-center gap-3">
-                    <Pagination className="mb-0" aria-label={t("pagination")}>
-                        <Pagination.Prev disabled={!result.hasPreviousPage} onClick={() => goToPage(page - 1)}>
-                            <span aria-hidden="true">‹</span>
-                            <span className="visually-hidden">{t("previous")}</span>
-                        </Pagination.Prev>
-                        {pageItems.map((item, index) =>
-                            item === null ? (
-                                <Pagination.Ellipsis key={`gap-${index}`} disabled />
-                            ) : (
-                                <Pagination.Item
-                                    key={item}
-                                    active={item === page}
-                                    activeLabel={t("current")}
-                                    onClick={() => goToPage(item)}
+                {footer ?? (
+                    <>
+                        <div className="d-flex flex-wrap align-items-center gap-3 text-body-secondary">
+                            <span>
+                                {result.total === 0
+                                    ? t("showing_no_results")
+                                    : t("showing_results", {
+                                          start: format(start),
+                                          end: format(end),
+                                          total: format(result.total),
+                                      })}
+                            </span>
+                            {selected.size > 0 && <span>{t("selected", { total: format(selected.size) })}</span>}
+                        </div>
+                        <div className="d-flex flex-wrap align-items-center gap-3">
+                            <Pagination className="mb-0" aria-label={t("pagination")}>
+                                <Pagination.Prev disabled={!hasPreviousPage} onClick={() => goToPage(page - 1)}>
+                                    <span aria-hidden="true">‹</span>
+                                    <span className="visually-hidden">{t("previous")}</span>
+                                </Pagination.Prev>
+                                {pageItems.map((item, index) =>
+                                    item === null ? (
+                                        <Pagination.Ellipsis key={`gap-${index}`} disabled />
+                                    ) : (
+                                        <Pagination.Item
+                                            key={item}
+                                            active={item === page}
+                                            activeLabel={t("current")}
+                                            onClick={() => goToPage(item)}
+                                        >
+                                            {item}
+                                        </Pagination.Item>
+                                    ),
+                                )}
+                                <Pagination.Next disabled={!hasNextPage} onClick={() => goToPage(page + 1)}>
+                                    <span aria-hidden="true">›</span>
+                                    <span className="visually-hidden">{t("next")}</span>
+                                </Pagination.Next>
+                            </Pagination>
+                            {onLimitChange && (
+                                <Form.Select
+                                    className="data-table-limit"
+                                    value={result.limit}
+                                    aria-label={t("results_per_page")}
+                                    onChange={(event) => onLimitChange(Number(event.target.value))}
                                 >
-                                    {item}
-                                </Pagination.Item>
-                            ),
-                        )}
-                        <Pagination.Next disabled={!result.hasNextPage} onClick={() => goToPage(page + 1)}>
-                            <span aria-hidden="true">›</span>
-                            <span className="visually-hidden">{t("next")}</span>
-                        </Pagination.Next>
-                    </Pagination>
-                    {onLimitChange && (
-                        <Form.Select
-                            className="data-table-limit"
-                            value={result.limit}
-                            aria-label={t("results_per_page")}
-                            onChange={(event) => onLimitChange(Number(event.target.value))}
-                        >
-                            {limitOptions.map((option) => (
-                                <option key={option} value={option}>
-                                    {t("per_page", { total: format(option) })}
-                                </option>
-                            ))}
-                        </Form.Select>
-                    )}
-                </div>
+                                    {limitOptions.map((option) => (
+                                        <option key={option} value={option}>
+                                            {t("per_page", { total: format(option) })}
+                                        </option>
+                                    ))}
+                                </Form.Select>
+                            )}
+                        </div>
+                    </>
+                )}
             </Card.Footer>
         </Card>
     );

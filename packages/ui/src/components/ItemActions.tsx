@@ -1,8 +1,9 @@
 // Copyright (c) Tribufu
 // SPDX-License-Identifier: MIT
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Dropdown } from "react-bootstrap";
+import { createPortal } from "react-dom";
 import { LuEllipsisVertical } from "react-icons/lu";
 
 export interface ItemActionsProps {
@@ -14,12 +15,15 @@ export interface ItemActionsProps {
 
 /** The menu of one item of a table or list, behind a square button with three dots. */
 export default function ItemActions({ label, children }: ItemActionsProps) {
+    const [open, setOpen] = useState(false);
+
     return (
-        <Dropdown align="end" className="item-actions">
+        <Dropdown align="end" className="item-actions" show={open} onToggle={setOpen}>
             <Dropdown.Toggle variant="link" bsPrefix="btn" className="btn-icon" aria-label={label} title={label}>
                 <LuEllipsisVertical size={20} aria-hidden="true" />
             </Dropdown.Toggle>
-            <Dropdown.Menu>{children}</Dropdown.Menu>
+            {/* In the body, so neither the table nor its card, which clip what is in them, cut it. */}
+            {open && createPortal(<Dropdown.Menu>{children}</Dropdown.Menu>, document.body)}
         </Dropdown>
     );
 }

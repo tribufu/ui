@@ -1,7 +1,7 @@
 // Copyright (c) Tribufu
 // SPDX-License-Identifier: MIT
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { DEFAULT_DARK_THEME, DEFAULT_LIGHT_THEME, THEMES } from "@tribufu/tokens";
 import { ThemeContext, type ThemeChoice } from "../contexts/ThemeContext.js";
 import type { ThemeOption } from "../types/ThemeOption.js";
@@ -21,6 +21,7 @@ export interface ThemeProviderProps {
     onThemeChange?: (theme: ThemeChoice) => void;
 }
 
+const subscribeToNothing = () => () => {};
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 
 function isThemeChoice(themes: ThemeOption[], value: string | null): value is ThemeChoice {
@@ -41,7 +42,8 @@ function readStored(themes: ThemeOption[], storageKey: string | undefined): Them
 
 /**
  * Sets the theme on the root element: `data-tbf-theme` selects the tokens and `data-bs-theme` the color mode of
- * Bootstrap, which still draws a few parts (the close button, select arrows) by color mode.
+ * Bootstrap, which still draws a few parts (the close button, select arrows) by color mode. It does so once React runs:
+ * a page written by a server also needs `ThemeScript`, or it is first drawn without its theme.
  */
 export default function ThemeProvider({
     children,
@@ -84,10 +86,19 @@ export default function ThemeProvider({
         root.setAttribute("data-bs-theme", colorScheme);
     }, [resolvedTheme, colorScheme]);
 
+    // A server knows neither the choice nor the system, so what is drawn from them has to start as it wrote it.
+    const hydrated = useSyncExternalStore(
+        subscribeToNothing,
+        () => true,
+        () => false,
+    );
+    const shownTheme = hydrated ? theme : defaultTheme;
+    const shownResolvedTheme = hydrated ? resolvedTheme : defaultTheme === "auto" ? lightTheme : defaultTheme;
+
     const value = useMemo(
         () => ({
-            theme,
-            resolvedTheme,
+            theme: shownTheme,
+            resolvedTheme: shownResolvedTheme,
             themes,
             lightTheme,
             darkTheme,
@@ -103,7 +114,7 @@ export default function ThemeProvider({
                 }
             },
         }),
-        [theme, resolvedTheme, themes, lightTheme, darkTheme, storageKey, onThemeChange],
+        [shownTheme, shownResolvedTheme, themes, lightTheme, darkTheme, storageKey, onThemeChange],
     );
 
     return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

@@ -70,7 +70,8 @@ The components carry English and Portuguese, and follow the language of the reac
 
 A theme is a JSON file of Material 3 roles, sizes, type and motion that lists only what it changes from the one it
 extends. Light, dark and two high contrast themes are included. `ThemeProvider` sets `data-tbf-theme` on the page, and
-`auto` follows the system.
+`auto` follows the system. A page written by a server also takes `<ThemeScript />` in its `head`, with the same props,
+so it is never drawn in another theme first.
 
 To add your own, write them in a folder and run the generator, which joins them to the ones here:
 
