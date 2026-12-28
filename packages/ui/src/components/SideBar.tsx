@@ -12,7 +12,7 @@ import { useUiTranslation } from "../hooks/useUiTranslation.js";
 export interface SideBarProps {
     items: SideBarItem[];
     id?: string;
-    /** At the foot of the bar: settings, help, an assistant. */
+    /** At the foot of the bar, below the collapse button: settings, help, an assistant. */
     endItems?: SideBarItem[];
     /** Shows an icon rail with tooltips for the labels. */
     collapsed?: boolean;
@@ -158,7 +158,6 @@ export default function SideBar({
                 </div>
                 {(endItems.length > 0 || canToggle) && (
                     <div className="side-bar-nav side-bar-footer d-flex flex-column flex-shrink-0 gap-1">
-                        {endItems.map((item, i) => renderItem(item, i))}
                         {canToggle && (
                             <Nav.Link
                                 as="button"
@@ -177,6 +176,7 @@ export default function SideBar({
                                 {!collapsed && <span className="text-truncate">{toggle}</span>}
                             </Nav.Link>
                         )}
+                        {endItems.map((item, i) => renderItem(item, i))}
                     </div>
                 )}
             </Nav>
