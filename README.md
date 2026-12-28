@@ -1,7 +1,21 @@
 # Tribufu UI
 
-React and React Native components, themes and a Bootstrap 5.3 layer driven by one set of design tokens. No brand comes with them: give your
-own name, mark and themes.
+Open source React and React Native components, themes and a Bootstrap 5.3 layer, driven by one set of design tokens.
+
+[![MIT License][mit-badge]][mit-url]
+[![Discord Chat][discord-badge]][discord-url]
+
+[mit-badge]: https://img.shields.io/badge/license-MIT-blue.svg
+[mit-url]: https://github.com/tribufu/ui/blob/main/LICENSE.txt
+[discord-badge]: https://img.shields.io/discord/276504514616623104.svg?logo=discord&style=flat-square
+[discord-url]: https://www.tribufu.com/discord
+
+[Website](https://www.tribufu.com) |
+[Discord](https://www.tribufu.com/discord)
+
+No brand comes with the components: give your own name, mark and themes.
+
+## Packages
 
 | Path | Holds |
 | --- | --- |
@@ -10,9 +24,10 @@ own name, mark and themes.
 | `packages/tokens/` | `@tribufu/tokens`: the themes as JSON, their schema, and the generator of CSS, SCSS, JSON and JS. |
 | `apps/showcase/` | The tokens, themes and components, running. |
 
-The packages are not published yet.
+The packages are not published to npm yet. Until then, build them from a checkout of this repository, as in
+[Development](#development).
 
-## Use
+## Usage
 
 ```tsx
 import { AppBar, AppShell, Brand, Main, ThemeMenu, ThemeProvider } from "@tribufu/ui";
@@ -95,9 +110,9 @@ tribufu-tokens themes dist
 Load the `css/tokens.css` it writes in place of the one of the package, and give its list to the provider:
 `<ThemeProvider themes={THEMES} darkTheme="acme-dark">`.
 
-## Develop
+## Development
 
-Node with pnpm 9.
+Use Node.js 24 and pnpm 9.
 
 | Command | Does |
 | --- | --- |
@@ -108,4 +123,6 @@ Node with pnpm 9.
 
 ## License
 
-[MIT](LICENSE.txt). It covers the code, not the name or the marks of Tribufu.
+This project is licensed under the [MIT License]. It covers the code, not the name or the marks of Tribufu.
+
+[MIT License]: https://github.com/tribufu/ui/blob/main/LICENSE.txt
