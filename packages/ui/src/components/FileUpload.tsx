@@ -9,6 +9,8 @@ import { useUiTranslation } from "../hooks/useUiTranslation.js";
 interface CreatedUpload {
     upload: { id: string };
     uploadUrl: string;
+    /** Where to send each part of a large file, the next `size` bytes of it, in place of `uploadUrl`. */
+    parts?: { url: string; size: number }[];
 }
 
 interface Upload {
@@ -78,6 +80,42 @@ async function readJson<T>(response: Response): Promise<T> {
     }
 
     return body;
+}
+
+async function send(url: string, body: Blob, contentType?: string): Promise<boolean> {
+    const response = await fetch(url, {
+        method: "PUT",
+        headers: contentType ? { "Content-Type": contentType } : undefined,
+        body,
+    });
+
+    return response.ok;
+}
+
+/** Sends the file to the storage, trying each part of a large one up to three times. */
+async function sendFile({ uploadUrl, parts }: CreatedUpload, file: File, contentType: string): Promise<boolean> {
+    if (!parts?.length) {
+        return send(uploadUrl, file, contentType);
+    }
+
+    let start = 0;
+
+    for (const { url, size } of parts) {
+        const part = file.slice(start, start + size);
+        let sent = false;
+
+        for (let attempt = 0; attempt < 3 && !sent; attempt++) {
+            sent = await send(url, part).catch(() => false);
+        }
+
+        if (!sent) {
+            return false;
+        }
+
+        start += size;
+    }
+
+    return true;
 }
 
 /**
@@ -155,13 +193,7 @@ export default function FileUpload({
                 }),
             );
 
-            const sent = await fetch(created.uploadUrl, {
-                method: "PUT",
-                headers: { "Content-Type": contentType },
-                body: picked,
-            });
-
-            if (!sent.ok) {
+            if (!(await sendFile(created, picked, contentType))) {
                 throw new Error(t("upload_failed"));
             }
 
