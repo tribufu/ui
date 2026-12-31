@@ -1020,6 +1020,18 @@ $mark: calc(#{$control} - 8px);
     border-radius: var(--#{$prefix}border-radius-lg);
 }
 
+// Stands for a picture that does not exist yet, so it stays as quiet as the surfaces around it.
+
+.media-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: var(--#{$prefix}secondary-color);
+    background-color: var(--#{$prefix}tertiary-bg);
+    border-radius: var(--#{$prefix}border-radius);
+}
+
 // Search
 //
 // The panel drops under the search of the bar instead of the middle of the screen. Its translucency comes from the

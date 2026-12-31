@@ -27,13 +27,7 @@ import {
 } from "react-bootstrap";
 import { Link, useParams } from "react-router";
 import { LuInbox, LuPlus, LuServer, LuTrash2, LuUsers } from "react-icons/lu";
-import {
-    ConfirmModal,
-    EmptyState,
-    PropertyList,
-    Section,
-    SummaryCards,
-} from "@tribufu/ui";
+import { ConfirmModal, EmptyState, MediaPlaceholder, PropertyList, Section, SummaryCards } from "@tribufu/ui";
 import ComponentActions from "~/components/ComponentActions";
 import ComponentForms from "~/components/ComponentForms";
 import ComponentLayout from "~/components/ComponentLayout";
@@ -114,9 +108,7 @@ export default function Page() {
                                             <td className="fw-medium">{name}</td>
                                             <td>{region}</td>
                                             <td>
-                                                <Badge bg={String(variant)}>
-                                                    {status}
-                                                </Badge>
+                                                <Badge bg={String(variant)}>{status}</Badge>
                                             </td>
                                             <td className="text-end">{cpu}</td>
                                         </tr>
@@ -154,7 +146,9 @@ export default function Page() {
                                         <Card.Title>Example Network</Card.Title>
                                         <Card.Subtitle className="mb-2 text-body-secondary">São Paulo</Card.Subtitle>
                                         <Card.Text>32 player slots with daily backups.</Card.Text>
-                                        <Card.Link as={Link} to="/components/data">Open instance</Card.Link>
+                                        <Card.Link as={Link} to="/components/data">
+                                            Open instance
+                                        </Card.Link>
                                     </Card.Body>
                                     <Card.Footer className="text-body-secondary">Online</Card.Footer>
                                 </Card>
@@ -182,9 +176,13 @@ export default function Page() {
                         <Section title="Badges">
                             <div className="d-flex flex-wrap gap-2">
                                 {BOOTSTRAP_VARIANTS.map((variant) => (
-                                    <Badge key={variant} bg={variant} className="text-capitalize">{variant}</Badge>
+                                    <Badge key={variant} bg={variant} className="text-capitalize">
+                                        {variant}
+                                    </Badge>
                                 ))}
-                                <Badge pill bg="success">Online</Badge>
+                                <Badge pill bg="success">
+                                    Online
+                                </Badge>
                             </div>
                         </Section>
                         <Section title="Progress bars and spinners">
@@ -221,6 +219,9 @@ export default function Page() {
                                     </Button>
                                 }
                             />
+                        </Section>
+                        <Section title="Media placeholder">
+                            <MediaPlaceholder icon={<LuServer />} />
                         </Section>
                         <Section title="Toast">
                             <Button className="mb-3" onClick={() => setShowToast(true)}>
@@ -270,7 +271,11 @@ export default function Page() {
                                     rootClose
                                     onHide={() => setShowStatus(false)}
                                 >
-                                    {(props) => <Tooltip id="example-status" {...props}>Server online</Tooltip>}
+                                    {(props) => (
+                                        <Tooltip id="example-status" {...props}>
+                                            Server online
+                                        </Tooltip>
+                                    )}
                                 </Overlay>
                                 <OverlayTrigger
                                     trigger={["hover", "focus"]}
@@ -299,7 +304,9 @@ export default function Page() {
             </div>
             <Modal show={showModal} onHide={() => setShowModal(false)} centered aria-labelledby="invite-title">
                 <Modal.Header closeButton>
-                    <Modal.Title as="h5" id="invite-title">Invite players</Modal.Title>
+                    <Modal.Title as="h5" id="invite-title">
+                        Invite players
+                    </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                     <Form
@@ -319,7 +326,9 @@ export default function Page() {
                     <Button variant="secondary" onClick={() => setShowModal(false)}>
                         Cancel
                     </Button>
-                    <Button form="invite-form" type="submit">Invite</Button>
+                    <Button form="invite-form" type="submit">
+                        Invite
+                    </Button>
                 </Modal.Footer>
             </Modal>
             <Offcanvas
