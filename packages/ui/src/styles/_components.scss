@@ -190,7 +190,7 @@
 
 .nav-pills {
     .nav-link:not(.active, .disabled, :disabled):hover {
-        background-color: var(--#{$prefix}state-hover-bg);
+        background-color: rgba(var(--#{$prefix}body-color-rgb), #{sys(state-hover)});
     }
 }
 
@@ -557,6 +557,12 @@ $mark: calc(#{$control} - 8px);
     > svg {
         flex-shrink: 0;
     }
+}
+
+// An open group shows its active link inside, so only that one takes the fill.
+
+.side-bar .nav-link.active[aria-expanded="true"] {
+    background-color: transparent;
 }
 
 .side-bar-panel {

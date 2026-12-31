@@ -64,9 +64,9 @@ $hr-border-width: var(--#{$prefix}border-width);
 
 $nav-link-color: var(--#{$prefix}secondary-color);
 $nav-link-hover-color: var(--#{$prefix}body-color);
-// The active destination takes the secondary container of Material 3, which stands out from the bars in both modes.
-$nav-pills-link-active-color: var(--#{$prefix}sys-color-on-secondary-container);
-$nav-pills-link-active-bg: var(--#{$prefix}sys-color-secondary-container);
+// Active nav pills take a neutral surface instead of a fill of the primary or secondary color.
+$nav-pills-link-active-color: var(--#{$prefix}body-color);
+$nav-pills-link-active-bg: var(--#{$prefix}sys-color-surface-container-highest);
 
 $btn-font-weight: 500;
 $input-border-color: var(--#{$prefix}field-border-color);

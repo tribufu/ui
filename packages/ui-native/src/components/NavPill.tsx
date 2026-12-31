@@ -26,7 +26,7 @@ export default function NavPill({
 }: NavPillProps) {
     const tokens = useTokens();
     const { colors, shape, size, space } = tokens;
-    const color = active ? colors.on_secondary_container : colors.on_surface_variant;
+    const color = active ? colors.on_surface : colors.on_surface_variant;
 
     return (
         <Pressable
@@ -46,7 +46,7 @@ export default function NavPill({
                     paddingHorizontal: stacked ? space.space_1 : space.space_3,
                     borderRadius: shape.corner_small,
                     backgroundColor: active
-                        ? colors.secondary_container
+                        ? colors.surface_container_highest
                         : pressed
                           ? stateLayer(tokens, "pressed")
                           : "transparent",
