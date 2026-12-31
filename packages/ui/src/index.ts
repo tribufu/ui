@@ -21,6 +21,7 @@ export { default as FileUpload, readImageKey, type FileUploadProps } from "./com
 export { default as ItemActions, type ItemActionsProps } from "./components/ItemActions.js";
 export { default as LanguageSubmenu, type Language, type LanguageSubmenuProps } from "./components/LanguageSubmenu.js";
 export { default as Main, type MainProps } from "./components/Main.js";
+export { default as MediaPlaceholder, type MediaPlaceholderProps } from "./components/MediaPlaceholder.js";
 export { default as MobileTabs, type MobileTabsProps } from "./components/MobileTabs.js";
 export { default as NavigationDrawer, type NavigationDrawerProps } from "./components/NavigationDrawer.js";
 export {
